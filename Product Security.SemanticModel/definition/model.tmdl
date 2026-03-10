@@ -1,0 +1,48 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DG_Table","Query1","LastRefresh","DirectQuery to AS - Security Data Governance KPIs"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DG_Table
+ref table DateTableTemplate_5914c255-e8c9-4fa1-95c1-03a38c25552d
+ref table LocalDateTable_c9ce43b8-28f1-48e9-b6b8-a47faf5ebdff
+ref table LocalDateTable_2d2468b8-4fe2-4153-8fde-5b2b2d58835f
+ref table LocalDateTable_6f2396c7-a4bc-4d28-a2a6-dcfc80caa402
+ref table Query1
+ref table LastRefresh
+ref table LocalDateTable_3b1441f9-a003-4335-92fc-8e3831b43bf8
+ref table 'Measures Table'
+ref table ButtonFilter
+ref table Date
+ref table LocalDateTable_87e958b2-6e71-4038-9287-e33151bfbbc4
+ref table Goals
+ref table Scorecard
+ref table Values
+ref table Notes
+ref table Statuses
+ref table LocalDateTable_d2591b0e-5efd-439e-ba4b-d4589b85e390
+ref table LocalDateTable_7512a05b-ee95-4913-89d6-554a46cb6b97
+ref table LocalDateTable_b647c542-0ad5-4e38-9062-dd7f8e15d483
+ref table LocalDateTable_adb8e9ed-be80-47e1-bec9-4c58d07fbcdf
+ref table LocalDateTable_e4d627c5-494b-424e-971c-e2f73cc4d968
+ref table LocalDateTable_4d72c84e-e4d7-4f0f-9aec-5ce45820053b
+ref table LocalDateTable_f59f1d93-becd-409c-adec-ce0c7d149118
+ref table LocalDateTable_36eb2010-bc96-4377-bc86-d1c6b1678de1
+ref table LocalDateTable_9194a691-6a91-4b09-879b-f23f3ceedb65
+ref table LocalDateTable_a53958a4-9dc1-41d7-bf15-b9ee6c735015
+ref table LocalDateTable_9c2f2ae7-0887-41bc-be2d-f8f2ab655fe1
+ref table LocalDateTable_62862bfd-c921-4def-9aec-f04f8f62d51d
+ref table LocalDateTable_7f1a3cdb-31c8-44b7-8c7f-39ab12feafdc
+ref table LocalDateTable_fd229c0a-ecf6-401c-8315-dcb9e546b523
+
+ref cultureInfo en-US
+

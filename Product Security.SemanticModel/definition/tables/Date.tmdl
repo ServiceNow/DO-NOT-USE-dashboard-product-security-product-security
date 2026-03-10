@@ -1,0 +1,57 @@
+table Date
+	lineageTag: 52bf9a98-e11a-4e80-8711-9ff8f90ee77d
+
+	column Date
+		formatString: General Date
+		lineageTag: bac14eea-e1f1-417b-bc8f-a916353e3a0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 57732b1e-bf5a-4d7c-8717-448d7c0b2d26
+			defaultHierarchy: LocalDateTable_87e958b2-6e71-4038-9287-e33151bfbbc4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: c22f56e5-729a-4997-bc42-bc250e5e15c1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 97aa9284-98f9-4ef9-aa1b-322499d9766d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: 7939771a-9cc3-4986-9028-61132343263b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    CALENDAR( DATE(2015,1,1), DATE(2030,12,31) ),
+				    "Year", YEAR([Date]),
+				    "Month", FORMAT([Date], "MMM"),
+				    "YearMonth", FORMAT([Date], "YYYY-MM")
+				)
+				
+				```
+
+	annotation PBI_Id = c263171dcdb144b7b9d4fd724839876c
+

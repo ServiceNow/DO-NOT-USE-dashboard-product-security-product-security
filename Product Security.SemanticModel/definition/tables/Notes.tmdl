@@ -1,0 +1,118 @@
+table Notes
+	lineageTag: 10811b99-0298-4d26-b317-b1f557eeaec1
+	sourceLineageTag: 39b68c47-0814-4d3b-afe6-88778dae7a86
+
+	column Id
+		dataType: string
+		lineageTag: bc5bbe73-0562-4a0a-b7b9-110abaa58bea
+		sourceLineageTag: fed672b6-353d-496b-a909-96315e57f946
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Value timestamp'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: ccf401ab-353b-4055-ad04-80237c3a28b9
+		sourceLineageTag: 33b87da6-74bf-4c05-82cc-72f03c246604
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Value timestamp
+
+		variation Variation
+			isDefault
+			relationship: 835ace1d-e7af-4769-b332-159e162ba37e
+			defaultHierarchy: LocalDateTable_62862bfd-c921-4def-9aec-f04f8f62d51d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Goal Id'
+		dataType: string
+		lineageTag: 56aa5988-d2e4-4d66-b61b-fee7cc8d2262
+		sourceLineageTag: a44b20f1-09f0-4edf-bbd8-96c0ce159075
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Goal Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Scorecard Id'
+		dataType: string
+		lineageTag: 8a15df21-ac55-4980-a16a-26615ea4ced6
+		sourceLineageTag: 9a28e117-8709-400c-b474-3a879d6bb8af
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Scorecard Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: b3de426c-a546-4377-be8c-c7aa072d54c2
+		sourceLineageTag: 0c4c61f5-8317-4869-bdd8-fa1b50cced50
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified time
+
+		variation Variation
+			isDefault
+			relationship: 257daa0b-abd8-4cde-a453-3457e8cfd0ef
+			defaultHierarchy: LocalDateTable_7f1a3cdb-31c8-44b7-8c7f-39ab12feafdc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified by'
+		dataType: string
+		lineageTag: 793319cf-179e-4871-a5af-49574ed6d4f9
+		sourceLineageTag: 4f5a3404-e720-4e6c-9549-c483b94620be
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified by
+
+		annotation SummarizationSetBy = User
+
+	column Body
+		dataType: string
+		lineageTag: bc69e2e3-4ae4-41a3-91e6-fc9df0d2085e
+		sourceLineageTag: 5821d7d5-3d74-4afa-8d44-5c4e85178e94
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Body
+
+		annotation SummarizationSetBy = User
+
+	column 'Created time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 58caf49c-5b4b-4473-8f52-e732e647381c
+		sourceLineageTag: 3543e27c-cc4a-43d8-9a6c-0288712b4b58
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Created time
+
+		variation Variation
+			isDefault
+			relationship: 1357310c-84e9-408f-85c4-7dc240c2680e
+			defaultHierarchy: LocalDateTable_fd229c0a-ecf6-401c-8315-dcb9e546b523.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Value Id'
+		dataType: string
+		lineageTag: 4ec6e9bc-da86-42dd-ac96-24b446872dd3
+		sourceLineageTag: 07613512-4894-42a7-b0f6-94cd215dc0db
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Value Id
+
+		annotation SummarizationSetBy = User
+
+	partition Notes = entity
+		mode: directQuery
+		source
+			entityName: Notes
+			expressionSource: 'DirectQuery to AS - Security Data Governance KPIs'
+

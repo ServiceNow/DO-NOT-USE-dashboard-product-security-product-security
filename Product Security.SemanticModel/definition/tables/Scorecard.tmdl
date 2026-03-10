@@ -1,0 +1,83 @@
+table Scorecard
+	lineageTag: 6f3a9e2e-a27f-41d6-b106-a2c0a2095cc0
+	sourceLineageTag: a423d4d6-2ac6-460c-97fd-1330d506b600
+
+	column Id
+		dataType: string
+		isNullable: false
+		lineageTag: 6d185152-5b1a-419d-8614-56bd37567127
+		sourceLineageTag: 3f93ba29-32fb-405f-aee5-b614c819dcab
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: 389d23ce-c972-46fd-af82-d754e4988286
+		sourceLineageTag: 64457763-d25f-437c-9b39-f300cbd4f4e1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = User
+
+	column Contact
+		dataType: string
+		lineageTag: eb10047e-e33d-4867-b444-e8122361120c
+		sourceLineageTag: 1ed16fd6-6a8e-4e00-9be9-b42794aab1f7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Contact
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified by'
+		dataType: string
+		lineageTag: 314e3f59-ab3b-4d69-b6dd-4c077ca21d6f
+		sourceLineageTag: e4872dab-3ca6-4803-a0e0-2d905c6232f5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified by
+
+		annotation SummarizationSetBy = User
+
+	column 'Created time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 66e3fd56-1e77-4c8a-9237-e5dd5f78dcfe
+		sourceLineageTag: ce6914fe-0c63-4ba5-b816-76812b54877a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Created time
+
+		variation Variation
+			isDefault
+			relationship: 47022d8c-1af8-442e-8a83-f1dc1d5f74f1
+			defaultHierarchy: LocalDateTable_f59f1d93-becd-409c-adec-ce0c7d149118.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: db2c0e90-664a-462f-b55c-14264301f2b0
+		sourceLineageTag: e81a1e68-a452-4d14-bbe0-62ef9771f1a8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified time
+
+		variation Variation
+			isDefault
+			relationship: 16afa9fa-9487-44e7-bf3a-36c554743503
+			defaultHierarchy: LocalDateTable_36eb2010-bc96-4377-bc86-d1c6b1678de1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	partition Scorecard = entity
+		mode: directQuery
+		source
+			entityName: Scorecard
+			expressionSource: 'DirectQuery to AS - Security Data Governance KPIs'
+

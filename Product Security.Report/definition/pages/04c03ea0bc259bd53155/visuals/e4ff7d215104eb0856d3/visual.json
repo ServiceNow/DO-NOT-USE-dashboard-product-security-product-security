@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "e4ff7d215104eb0856d3",
+  "position": {
+    "x": 57.32401547813447,
+    "y": 689.211104272346,
+    "z": 18000,
+    "height": 1559.1306915442306,
+    "width": 2094.7946802899587,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "trending",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

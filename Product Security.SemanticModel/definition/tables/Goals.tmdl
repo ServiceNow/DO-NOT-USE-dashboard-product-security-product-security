@@ -1,0 +1,268 @@
+table Goals
+	lineageTag: bb38a9ec-2b71-4efe-9597-4a2106dc3cd8
+	sourceLineageTag: 8a0a1daf-a469-44c4-a611-e635baae7587
+
+	column Id
+		dataType: string
+		isNullable: false
+		lineageTag: bd05e916-204d-4cda-9206-db4260a565d9
+		sourceLineageTag: 8bd64683-b417-4e76-9825-14319afa6655
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: d3b942e8-7851-4215-8968-4bf77f4c4cad
+		sourceLineageTag: d2d0f2a8-144a-401e-aa57-78a6a0acaad7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Scorecard Id'
+		dataType: string
+		lineageTag: 8309dd38-03fd-4378-978c-4bc362ded00a
+		sourceLineageTag: 6a8d60fc-cc40-4d88-8060-c84e49ace552
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Scorecard Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Created time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 41efbbe3-04e7-4147-b8b7-89fad893fef7
+		sourceLineageTag: be25d26d-7bfd-460a-a9ac-5f86ff4b13ae
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Created time
+
+		variation Variation
+			isDefault
+			relationship: 023134e3-bea6-4b56-bfde-70649e40c1aa
+			defaultHierarchy: LocalDateTable_d2591b0e-5efd-439e-ba4b-d4589b85e390.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified time'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 10897647-6fb7-4583-bd5c-d4f444c36d74
+		sourceLineageTag: eaff9593-1062-4578-912d-0791987d7dc8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified time
+
+		variation Variation
+			isDefault
+			relationship: e1301141-6bd2-4c48-b068-09b34eace18e
+			defaultHierarchy: LocalDateTable_7512a05b-ee95-4913-89d6-554a46cb6b97.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column Owner
+		dataType: string
+		lineageTag: 287e54bd-1c8b-4354-93e1-9ef2ccff44be
+		sourceLineageTag: 115c6b72-9fe0-4010-877b-ecb5ec7c8b93
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = User
+
+	column 'Last modified by'
+		dataType: string
+		lineageTag: 5a9c1e7d-f7d8-44e3-b590-9ed73acce42f
+		sourceLineageTag: 53b145d9-4eb5-45eb-b7de-3b615c564c76
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last modified by
+
+		annotation SummarizationSetBy = User
+
+	column 'Start date'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 58dc44aa-953a-4c4d-a682-c285fe92d5c3
+		sourceLineageTag: 53096fce-7648-4a5d-b019-1825f7fcfcb2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Start date
+
+		variation Variation
+			isDefault
+			relationship: b2f9db86-2976-4744-a776-166bf91c241d
+			defaultHierarchy: LocalDateTable_b647c542-0ad5-4e38-9062-dd7f8e15d483.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Completion date'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 2ea3851f-88e1-4441-adfa-dcb963bbfe6b
+		sourceLineageTag: 437d2c6f-cf1b-4434-8b5e-7a8194f0495a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Completion date
+
+		variation Variation
+			isDefault
+			relationship: e38125fe-ad21-414a-90a1-adf74b6d46e9
+			defaultHierarchy: LocalDateTable_adb8e9ed-be80-47e1-bec9-4c58d07fbcdf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Parent id'
+		dataType: string
+		lineageTag: 2ef06505-5165-4edf-a694-4b1c0e054a7c
+		sourceLineageTag: 14d9fe95-b9d9-4081-8f4a-8926df4ee1fa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Parent id
+
+		annotation SummarizationSetBy = User
+
+	column Cycle
+		dataType: string
+		lineageTag: 92e1294f-5fcf-47f4-b6ee-8a08111a17d3
+		sourceLineageTag: 9f18b39e-328d-47a8-a184-0bbc4e812ed2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cycle
+
+		annotation SummarizationSetBy = User
+
+	column 'Cycle period'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0aeb6c3c-e342-4ff7-98c1-0f664d61fb72
+		sourceLineageTag: 5e0cb779-7437-48a6-905e-d94a53f9d61d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cycle period
+
+		variation Variation
+			isDefault
+			relationship: 69c42154-7eeb-4681-a393-4c33125e635d
+			defaultHierarchy: LocalDateTable_e4d627c5-494b-424e-971c-e2f73cc4d968.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Values format string'
+		dataType: string
+		lineageTag: b39fce49-0780-4b75-a158-33e07e9b1ed1
+		sourceLineageTag: 3138b0d2-bfef-4e2c-8826-41f9da75dc79
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Values format string
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		lineageTag: 9cb3826b-ed7d-4dc6-be14-69a409f60106
+		sourceLineageTag: f240dbf0-c63f-4dd8-8fb4-75e9015bd8f7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	column Target
+		dataType: double
+		lineageTag: 461893f9-9a31-4029-8436-2f8d806cd3a7
+		sourceLineageTag: f075d3a2-3dca-42ef-8e9b-da698896fe82
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Target
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 40879987-0e67-4206-95e4-4ec0df01dec2
+		sourceLineageTag: 0b92e6d9-e5c6-48d6-9300-02aa5e0d4edc
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Value timestamp'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 61f7c31d-4958-452a-9762-34e02f452bfc
+		sourceLineageTag: a377b7cc-0ffd-4c83-a4fd-d2d522274e33
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Value timestamp
+
+		variation Variation
+			isDefault
+			relationship: 76f7444a-217b-411d-85cb-0e10dd501f9e
+			defaultHierarchy: LocalDateTable_4d72c84e-e4d7-4f0f-9aec-5ce45820053b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Value display string'
+		dataType: string
+		lineageTag: 4c0a0901-7a43-4cc7-8ddd-49f3158839af
+		sourceLineageTag: a859cd38-348c-47ec-93d9-324431d7b654
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Value display string
+
+		annotation SummarizationSetBy = User
+
+	column 'Target display string'
+		dataType: string
+		lineageTag: faa3e69d-4b3d-4445-9259-6c7067330a63
+		sourceLineageTag: 4b705695-740e-445b-a09b-2eb9fa6a65a3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Target display string
+
+		annotation SummarizationSetBy = User
+
+	column 'Status display name'
+		dataType: string
+		lineageTag: 79bd30f4-122a-40f5-9fdc-afe40ac4ddb2
+		sourceLineageTag: f203efc4-e06e-4efc-9fc4-9cf109c420b4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status display name
+
+		annotation SummarizationSetBy = User
+
+	column 'Target timestamp'
+		dataType: string
+		lineageTag: 4e6f63b7-3dab-49c8-9321-03c0524bf1b8
+		sourceLineageTag: 15653c0b-e029-462e-8686-81c7bbcf2009
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Target timestamp
+
+		annotation SummarizationSetBy = User
+
+	column 'Status timestamp'
+		dataType: string
+		lineageTag: da7d8097-9db2-4105-80e4-89c1ae09ef12
+		sourceLineageTag: b2b294f0-01e3-4da7-80c7-311161d5ed88
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status timestamp
+
+		annotation SummarizationSetBy = User
+
+	partition Goals = entity
+		mode: directQuery
+		source
+			entityName: Goals
+			expressionSource: 'DirectQuery to AS - Security Data Governance KPIs'
+

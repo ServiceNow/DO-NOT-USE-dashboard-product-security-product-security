@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "3082c1ff2dc6c8a8d622",
+  "position": {
+    "x": 499.33333333333331,
+    "y": 16,
+    "z": 4000,
+    "height": 35.333333333333336,
+    "width": 35.333333333333336,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "issue07648919861065528.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "a8fae94fee210c8d5743",
+  "howCreated": "InsertVisualButton"
+}

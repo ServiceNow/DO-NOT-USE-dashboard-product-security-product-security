@@ -1,0 +1,1230 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "ca8d7ca6500865c90550",
+  "position": {
+    "x": 9.5061841284121016,
+    "y": 1069.3304283684549,
+    "z": 5000,
+    "height": 468,
+    "width": 2082,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "NUMBER"
+                }
+              },
+              "queryRef": "DG_Table.NUMBER",
+              "nativeQueryRef": "Number",
+              "displayName": "Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "Primary Domain (Display) v2"
+                }
+              },
+              "queryRef": "DG_Table.Primary Domain (Display) v2",
+              "nativeQueryRef": "Primary Domain",
+              "displayName": "Primary Domain"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "UPDATED_Security_DG"
+                }
+              },
+              "queryRef": "DG_Table.UPDATED_Security_DG",
+              "nativeQueryRef": "Security DG",
+              "displayName": "Security DG"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST"
+                }
+              },
+              "queryRef": "DG_Table.WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST",
+              "nativeQueryRef": "Data Type",
+              "displayName": "Data Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "ASSIGNED_TO"
+                }
+              },
+              "queryRef": "DG_Table.ASSIGNED_TO",
+              "nativeQueryRef": "Assigned To",
+              "displayName": "Assigned To"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "STATE"
+                }
+              },
+              "queryRef": "DG_Table.STATE",
+              "nativeQueryRef": "State",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "APPROVAL"
+                }
+              },
+              "queryRef": "DG_Table.APPROVAL",
+              "nativeQueryRef": "Approval",
+              "displayName": "Approval"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS"
+                }
+              },
+              "queryRef": "DG_Table.DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS",
+              "nativeQueryRef": "Individual Data?",
+              "displayName": "Individual Data?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY"
+                }
+              },
+              "queryRef": "DG_Table.DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY",
+              "nativeQueryRef": "Involve AI?",
+              "displayName": "Involve AI?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER"
+                }
+              },
+              "queryRef": "DG_Table.DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER",
+              "nativeQueryRef": "Transfer Data?",
+              "displayName": "Transfer Data?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "U_TASK_FOR"
+                }
+              },
+              "queryRef": "DG_Table.U_TASK_FOR",
+              "nativeQueryRef": "Requester",
+              "displayName": "Requester"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "AI_OWNERSHIP_TYPE"
+                }
+              },
+              "queryRef": "DG_Table.AI_OWNERSHIP_TYPE",
+              "nativeQueryRef": "AI Owner Type",
+              "displayName": "AI Owner Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "sys_created_date_text"
+                }
+              },
+              "queryRef": "DG_Table.sys_created_date_text",
+              "nativeQueryRef": "Created",
+              "displayName": "Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "closed_at_date_text"
+                }
+              },
+              "queryRef": "DG_Table.closed_at_date_text",
+              "nativeQueryRef": "Closed",
+              "displayName": "Closed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DG_Table"
+                    }
+                  },
+                  "Property": "Days to Close"
+                }
+              },
+              "queryRef": "Sum(DG_Table.Days to Close)",
+              "nativeQueryRef": "Days to Close"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DG_Table"
+                  }
+                },
+                "Property": "NUMBER"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.NUMBER"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "217.5626885376129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.STATE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "142D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.APPROVAL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "237D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.U_TASK_FOR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "169.57439977998325D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.ASSIGNED_TO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.38255258028492D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.sys_created_date_text"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.closed_at_date_text"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "177D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.Primary Domain (Display) v2"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.UPDATED_Security_DG"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "138D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DG_Table.AI_OWNERSHIP_TYPE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "142.43004688422377D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(DG_Table.Days to Close)"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0.2
+                    }
+                  }
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Not": {
+                              "Expression": {
+                                "Comparison": {
+                                  "ComparisonKind": 0,
+                                  "Left": {
+                                    "Aggregation": {
+                                      "Expression": {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Entity": "DG_Table"
+                                            }
+                                          },
+                                          "Property": "NUMBER"
+                                        }
+                                      },
+                                      "Function": 3
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "''"
+                                    }
+                                  }
+                                },
+                                "Annotations": {
+                                  "PowerBI.SQExprEvaluationKind": 1,
+                                  "PowerBI.SQExprTextOperatorOption": 13
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#5274FF'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "webURL": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DG_Table"
+                        }
+                      },
+                      "Property": "Request URL (Column)"
+                    }
+                  },
+                  "Function": 3
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "DG_Table.NUMBER"
+          }
+        },
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "underline": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All DG Request Tracker'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": -0.25
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1234'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'12'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Century Gothic, Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BoldHeader'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#032D42'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'12'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Century Gothic, Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "e4ff7d215104eb0856d3",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1bdee6b0eddcb24e3ee3",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "ACTIVE"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "a53aa85788ab7ed0c75f",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "UPDATED_Security_DG"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8d6fce8100e7a4b6cd34",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "AI_OWNERSHIP_TYPE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2aa60582d77b4317a77c",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "APPROVAL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "529fcbda8fa391895320",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "ASSIGNED_TO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4e20e786994a38ae6049",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "closed_at_date_text"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02ffb0bcb9ecec935fb3",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "sys_created_date_text"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7e12098859ac28f96a84",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "04b509d81ba44d9fe438",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "Days Since Opened (Active)"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "7d272946261accd136c0",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "Days to Close"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ea9c2abc0f7f3517c4a2",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e109429781ce99204ca8",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "96d9f94f82a568faaf00",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "NUMBER"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "16b8339890eceab1c468",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "Primary Domain (Display) v2"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DG_Table",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Primary Domain (Display) v2"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "ead7bd81072c53667b7a",
+        "ordinal": 14,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "U_TASK_FOR"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5e092a61971d0016fb8b",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "UPDATED_Security_DG"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "7d29632c367428d9315e",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "UPDATED_Security_DG"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "da6e450c1132689fcf29",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "UPDATED_Security_DG"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "921b57aa1a062e25e90f",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "STATE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8c1ddb4eb0601536de9c",
+        "ordinal": 19,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "SYS_CREATED_ON"
+          }
+        },
+        "type": "RelativeDate",
+        "howCreated": "User"
+      },
+      {
+        "name": "35f5c9588c3ae39fe42f",
+        "ordinal": 20,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DG_Table"
+              }
+            },
+            "Property": "DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

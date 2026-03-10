@@ -1,0 +1,1106 @@
+table DG_Table
+	lineageTag: ef6a9452-a594-4aad-b567-e873aac9dd37
+
+	measure 'Time to Close (Avg)' = ```
+			
+			AVERAGEX(
+			    DG_Table,
+			    DG_Table[Closed_At] - DG_Table[Opened_At]
+			)
+			
+			```
+		lineageTag: 63e8e33a-d8c1-4a73-b606-b7a0b4da2d8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Days to Close' =
+			
+			
+			IF( MAX(DG_Table[Security DG]) = "Yes", AVERAGE(DG_Table[Days to Close]) + 0 , "NA")
+		lineageTag: 6c504995-f88b-4658-90f8-87fcb14d32ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Count NUMBER (Active + Tim/Eva or EntSec)' = ```
+			
+			CALCULATE(
+			    COUNT(DG_Table[NUMBER]),
+			    FILTER(
+			        DG_Table,
+			        ISBLANK(DG_Table[CLOSED_AT])  -- active
+			            &&
+			        (
+			            DG_Table[ASSIGNED_TO] = "Timothy Cherpes"
+			            || DG_Table[ASSIGNED_TO] = "Eva Geck"
+			            || DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			        )
+			    )
+			)
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: 775c1a72-f5b1-49dd-82de-00846b752669
+
+	measure 'Count NUMBER (Active + Tim/Eva or EntSec + Requested)' = ```
+			
+			CALCULATE(
+			    COUNT(DG_Table[NUMBER]),
+			    FILTER(
+			        DG_Table,
+			        ISBLANK(DG_Table[CLOSED_AT]) &&                                  -- active
+			        (
+			            DG_Table[ASSIGNED_TO] = "Timothy Cherpes" ||
+			            DG_Table[ASSIGNED_TO] = "Eva Geck" ||
+			            DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			        ) &&
+			        LOWER(TRIM(DG_Table[APPROVAL_STATUS])) = "requested"              -- approval filter
+			    )
+			) + 0
+			
+			```
+		formatString: 0
+		lineageTag: 5d0e7b73-24ea-475f-9bdb-1104f247bb6f
+
+	measure 'AI Requests (Active, Yes)' = ```
+			
+			CALCULATE(
+			    COUNT(DG_Table[NUMBER]),
+			    FILTER(
+			        DG_Table,
+			        ISBLANK(DG_Table[CLOSED_AT]) &&
+			        VAR v = DG_Table[DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY]
+			        RETURN IF( ISLOGICAL(v), v, LOWER(TRIM(v)) IN {"yes","true","1"} )
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6ffa5e99-70ca-4dfe-b368-5223c545804c
+
+	measure 'Time to Close (Avg Days)' = ```
+			
+			AVERAGEX(
+			    FILTER(
+			        DG_Table,
+			        NOT ISBLANK(DG_Table[CLOSED_AT]) &&
+			        DG_Table[CLOSED_AT] >= DG_Table[OPENED_AT]
+			    ),
+			    DATEDIFF(DG_Table[OPENED_AT], DG_Table[CLOSED_AT], DAY)
+			)
+			
+			```
+		lineageTag: c6bd03b8-5e01-4394-96c7-0d209adc7007
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Time to Close (AI only)' =
+			
+			CALCULATE(
+			    [Time to Close (Avg Days)],
+			    FILTER(DG_Table, DG_Table[AI Yes?] = TRUE())
+			)
+		lineageTag: d5c6f864-9491-4f8b-9e34-3d89d412b9fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AI Requests (Created)' = ```
+			
+			CALCULATE(
+			    COUNT(DG_Table[NUMBER]),
+			    FILTER(DG_Table, DG_Table[AI Yes?] = TRUE())
+			)
+			
+			```
+		formatString: 0
+		lineageTag: bd3ddb4f-c5f6-4a9a-8ffa-8428d3908161
+
+	measure 'Active Requests for KPI' = ```
+			
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    KEEPFILTERS(
+			        FILTER(
+			            'DG_Table',
+			            VAR a = LOWER(TRIM('DG_Table'[Active] & ""))
+			            RETURN a IN {"true","yes","1"}
+			        )
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 0dee40a2-d31e-4431-b576-7f6f26347f04
+
+	measure 'active time %' = ```
+			
+			DIVIDE([Avg Days Open (Active)], [Active Requests for KPI])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8654e6e6-ea9e-4755-a1d5-06754c43cc4d
+
+	measure 'Active >14d (Count)' = ```
+			
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    FILTER(
+			        'DG_Table',
+			        LOWER(TRIM('DG_Table'[Active] & "")) IN {"true","yes","1"} &&
+			        VALUE('DG_Table'[Days Since Opened (Active)]) > 14
+			    )
+			) + 0
+			
+			
+			```
+		formatString: 0
+		lineageTag: 5ea98fdf-147a-4d9f-8b8f-2f149de745a4
+
+	measure 'Security Requests' = ```
+			
+			VAR labelSecurity = "Security"
+			VAR labelLegacy   = "Enterprise Security"
+			RETURN
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    // ignore any existing slicer/page filter on the display field
+			    REMOVEFILTERS('DG_Table'[Primary Domain (Display) v2]),
+			    // then apply our own filter (covers old & new labels)
+			    KEEPFILTERS(
+			        'DG_Table'[Primary Domain (Display) v2] IN { labelSecurity, labelLegacy }
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 30661a19-f206-48d3-85a5-3548d5257102
+
+	measure 'Total Requests' = ```
+			COUNTROWS('DG_Table')
+			
+			```
+		formatString: 0
+		lineageTag: 0776c223-7448-45bb-a221-18c05de2b902
+
+	measure 'Active Request Count (from Days Open)' = ```
+			
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    KEEPFILTERS( NOT ISBLANK('DG_Table'[Days Since Opened (Active)]) )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 64c8382b-9a8d-43f4-abc7-6afabbe8a191
+
+	measure 'Closed Requests' = ```
+			
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    NOT ISBLANK('DG_Table'[closed_at])
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 35d1a6ea-9269-463b-b0ea-df68b5ac8af8
+
+	measure 'Cancelled Requests' = ```
+			
+			CALCULATE(
+			    COUNTROWS('DG_Table'),
+			    NOT ISBLANK('DG_Table'[closed_at]),
+			    'DG_Table'[STATE] = "Cancelled"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 4460350e-98d2-47dd-a0b2-6ab1f59b4892
+
+	measure '% Cancelled of Closed' = ```
+			
+			DIVIDE([Cancelled Requests], [Closed Requests])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e7a610d7-1d3e-4788-b672-2140528c9bc7
+
+	measure 'Avg Days Open (Active) – All Domains' = ```
+			
+			CALCULATE(
+			    [Avg Days Open (Active)],
+			    REMOVEFILTERS('DG_Table'[PRIMARY_DOMAIN])              -- average across all domains
+			)
+			
+			```
+		lineageTag: 6788c2c6-e57d-421e-b2be-d9e8d12a4c19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Closed <14d (Security)' = ```
+			
+			VAR Closed_Sec =
+			    CALCULATE (
+			        COUNTROWS ( 'DG_Table' ),
+			        FILTER (
+			            'DG_Table',
+			            LOWER ( TRIM ( 'DG_Table'[primary_domain] & "" ) ) = "enterprise_security"
+			                && LOWER ( TRIM ( 'DG_Table'[Active] & "" ) ) IN { "false","no","0" }
+			        )
+			    )
+			VAR Closed_Sec_LT14 =
+			    CALCULATE (
+			        COUNTROWS ( 'DG_Table' ),
+			        FILTER (
+			            'DG_Table',
+			            LOWER ( TRIM ( 'DG_Table'[primary_domain] & "" ) ) = "enterprise_security"
+			                && LOWER ( TRIM ( 'DG_Table'[Active] & "" ) ) IN { "false","no","0" }
+			                && VALUE ( 'DG_Table'[Days to Close] ) < 14
+			        )
+			    )
+			RETURN DIVIDE ( Closed_Sec_LT14, Closed_Sec ) + 0
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13741511-f7a5-4f65-9adb-68fea804120e
+
+	measure '% Closed ≤14d (Security)' = ```
+			
+			1 - [% Closed <14d (Security)]
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 029fc339-9da6-4be8-a1be-58e4126278d3
+
+	measure 'Avg Open Days (Active)' = ```
+			
+			AVERAGEX(
+			    FILTER(
+			        'DG_Table',
+			        LOWER(TRIM('DG_Table'[Active] & "")) IN { "true","yes","1" }
+			    ),
+			    VALUE('DG_Table'[Days Since Opened (Active)])
+			)
+			
+			```
+		lineageTag: 1670f9de-23b3-48ce-bdc3-14be1f67913d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Open Days (Active) - Security' = ```
+			
+			CALCULATE(
+			    [Avg Open Days (Active)],
+			    KEEPFILTERS( 'DG_Table'[Primary Domain (Display) v2] = "Security" )
+			)
+			
+			```
+		lineageTag: 2fcf0ffa-6e88-4625-b488-d86401b90a12
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Open Days (Active) - All Domains' = ```
+			
+			CALCULATE(
+			    [Avg Open Days (Active)],
+			    REMOVEFILTERS( 'DG_Table'[Primary Domain (Display) v2] )
+			)
+			
+			```
+		lineageTag: 94b24af3-d374-4afa-af04-9122e2b75524
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure nownow = ```
+			
+			VAR SecAvg =
+			    [Avg Open Days (Active) - Security]
+			VAR AllAvg =
+			    CALCULATE(
+			        [Avg Open Days (Active)],
+			        REMOVEFILTERS( 'DG_Table'[Primary Domain (Display) v2] )
+			    )
+			RETURN DIVIDE( SecAvg, AllAvg ) + 0
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1f992cf7-904b-45b1-b290-2830e425cca0
+
+	measure 'Avg Days to Close (0)' = ```
+			
+			AVERAGE(DG_Table[Days to Close]) + 0
+			
+			
+			```
+		lineageTag: 2ca9efc7-e17c-4133-9b27-e0580eae43a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Days Since Open (Active) – Display' = ```
+			
+			IF(
+			    MAX(DG_Table[Security DG]) = "Yes",
+			    COALESCE( AVERAGE(DG_Table[Days Since Opened (Active)]), 0 ) + 0,
+			    "NA"
+			)
+			
+			
+			```
+		lineageTag: 3e8f122a-6549-46e6-8172-e13e0825d54e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All - AVG Days to Close' = ```
+			
+			AVERAGE( DG_Table[Days to Close] )
+			
+			```
+		lineageTag: c79e66e3-7e5d-4667-8f82-9d5ca2db94ad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active >14d (Count) – Display' = ```
+			
+			IF(
+			    MAX(DG_Table[Security DG]) = "Yes",
+			    [Active >14d (Count)],   -- your numeric measure from the screenshot
+			    "NA"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6acb1af4-08fb-4249-ad74-dd71ee5ae6fb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure test = ```
+			
+			
+			VAR SecCount = 
+			    CALCULATE(
+			        COUNT(DG_Table[SYS_ID]),
+			        DG_Table[Primary Domain (Display) v2] = "Security"
+			    ) + 0
+			
+			RETURN
+			IF(SecCount = 0, "NA", SecCount)
+			```
+		lineageTag: e36ded6c-d824-4196-ba5c-7e1bb5091bd7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ACTIVE
+		dataType: string
+		lineageTag: c59dbc02-3aa2-4072-83d6-aa2bc8f64e64
+		summarizeBy: none
+		sourceColumn: ACTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDITIONAL_ASSIGNEE_LIST
+		dataType: string
+		lineageTag: 669c4388-8a55-48fa-b6bf-fd0c84372978
+		summarizeBy: none
+		sourceColumn: ADDITIONAL_ASSIGNEE_LIST
+
+		annotation SummarizationSetBy = Automatic
+
+	column AGILE_STORY
+		dataType: string
+		lineageTag: 3fb827fb-248d-4062-8b83-577123bce459
+		summarizeBy: none
+		sourceColumn: AGILE_STORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column AI_OWNERSHIP_TYPE
+		dataType: string
+		lineageTag: fc02c3fb-3b06-4ef1-9416-38a6f813e5ec
+		summarizeBy: none
+		sourceColumn: AI_OWNERSHIP_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AI_PROJECT
+		dataType: string
+		lineageTag: 19907570-96d3-4ada-9bfb-dbfbd535eaae
+		summarizeBy: none
+		sourceColumn: AI_PROJECT
+
+		annotation SummarizationSetBy = Automatic
+
+	column APPROVAL
+		dataType: string
+		lineageTag: 601dca39-4573-45fa-a607-f2878470853b
+		summarizeBy: none
+		sourceColumn: APPROVAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column APPROVAL_HISTORY
+		dataType: string
+		lineageTag: 8653eb53-72dd-4dbc-a4d9-d3a846669aa7
+		summarizeBy: none
+		sourceColumn: APPROVAL_HISTORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column APPROVAL_STATUS
+		dataType: string
+		lineageTag: 6d3c1831-fb16-48d5-8fb4-b88e41b496a8
+		summarizeBy: none
+		sourceColumn: APPROVAL_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASSIGNED_TO
+		dataType: string
+		lineageTag: 1a42f5b4-f0bf-41ee-b8d7-8d2922c9d43b
+		summarizeBy: none
+		sourceColumn: ASSIGNED_TO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASSIGNMENT_GROUP
+		dataType: string
+		lineageTag: 9edf2592-45df-4eb2-98ca-a0eb115cff6d
+		summarizeBy: none
+		sourceColumn: ASSIGNMENT_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ASSIGNMENT_GROUP.SYS_ID'
+		dataType: string
+		lineageTag: 12525d37-24ca-4ad6-a2da-098785930568
+		summarizeBy: none
+		sourceColumn: ASSIGNMENT_GROUP.SYS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY
+		dataType: string
+		lineageTag: 77e96536-ebfd-4a93-b4c8-af3f8ac4aa5f
+		summarizeBy: none
+		sourceColumn: CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLOSED_AT
+		dataType: string
+		lineageTag: f35e6208-2b59-449d-958b-abd94c5831d6
+		summarizeBy: none
+		sourceColumn: CLOSED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLOSED_BY
+		dataType: string
+		lineageTag: cefeddf2-17a7-48d9-9832-ad232ecf9871
+		summarizeBy: none
+		sourceColumn: CLOSED_BY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: 66d6ddb8-4b9d-4a65-8b84-e4e16ac14668
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS
+		dataType: string
+		lineageTag: 2961d356-83ae-4172-87a8-249d42bbce88
+		summarizeBy: none
+		sourceColumn: DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY
+		dataType: string
+		lineageTag: d20e2729-58af-45df-b5df-c49517c6adf1
+		summarizeBy: none
+		sourceColumn: DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER
+		dataType: string
+		lineageTag: 683601b3-9836-4707-9b7c-b1431585d66b
+		summarizeBy: none
+		sourceColumn: DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN_LIST
+		dataType: string
+		lineageTag: bc4e5c76-533a-4d37-8354-75c1878c1862
+		summarizeBy: none
+		sourceColumn: DOMAIN_LIST
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAINS
+		dataType: string
+		lineageTag: e1668417-8b0c-4a1f-a7b7-205372c4da82
+		summarizeBy: none
+		sourceColumn: DOMAINS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DUE_DATE
+		dataType: string
+		lineageTag: 8f7f8251-6fff-4842-b315-942840d8e37b
+		summarizeBy: none
+		sourceColumn: DUE_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDIVIDUAL_APPROVERS
+		dataType: string
+		lineageTag: ca647fdc-3108-4611-a0a4-51ab3c0e1fe5
+		summarizeBy: none
+		sourceColumn: INDIVIDUAL_APPROVERS
+
+		annotation SummarizationSetBy = Automatic
+
+	column MADE_SLA
+		dataType: string
+		lineageTag: 92c42d16-fa5f-4357-8b49-4107f2f7d744
+		summarizeBy: none
+		sourceColumn: MADE_SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMBER
+		dataType: string
+		lineageTag: 1d1fd697-94d2-4a90-a593-d7cd2e4a6fc9
+		summarizeBy: none
+		sourceColumn: NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPENED_BY
+		dataType: string
+		lineageTag: 91abde00-3478-4746-b9be-bb9ffd393a11
+		summarizeBy: none
+		sourceColumn: OPENED_BY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARENT
+		dataType: string
+		lineageTag: f7b48400-9bb4-42f4-a1e3-efd739ac36ac
+		summarizeBy: none
+		sourceColumn: PARENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARY_DOMAIN
+		dataType: string
+		lineageTag: 106181be-7e62-4f14-adfd-259f10480b4d
+		summarizeBy: none
+		sourceColumn: PRIMARY_DOMAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column PURPOSE
+		dataType: string
+		lineageTag: 592e97dd-b48b-487b-9087-993b68c2dc46
+		summarizeBy: none
+		sourceColumn: PURPOSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REVIEW_TYPE
+		dataType: string
+		lineageTag: 41ac97d2-bb35-4e32-8e65-a3e55032fefb
+		summarizeBy: none
+		sourceColumn: REVIEW_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHORT_DESCRIPTION
+		dataType: string
+		lineageTag: 89fc3fc6-0ef5-416b-ac3d-0de6f8cf7a1f
+		summarizeBy: none
+		sourceColumn: SHORT_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE
+		dataType: string
+		lineageTag: ff7dd4a8-d2ab-452f-aeb3-61cc881e6c5e
+		summarizeBy: none
+		sourceColumn: SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE
+		dataType: string
+		lineageTag: 8ee90f95-f864-46af-8a29-48b986805ccc
+		summarizeBy: none
+		sourceColumn: STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SYS_CREATED_BY
+		dataType: string
+		lineageTag: b09d1521-62bc-45dd-ae27-899211b21203
+		summarizeBy: none
+		sourceColumn: SYS_CREATED_BY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SYS_CREATED_ON
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a88e9421-2dbf-4522-900b-42cb91f47678
+		summarizeBy: none
+		sourceColumn: SYS_CREATED_ON
+
+		variation Variation
+			isDefault
+			relationship: 9310a35b-ac7a-44d5-a23f-3df4cb69ed92
+			defaultHierarchy: LocalDateTable_c9ce43b8-28f1-48e9-b6b8-a47faf5ebdff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SYS_DOMAIN
+		dataType: string
+		lineageTag: b77b5d7c-ac08-4bd8-bb17-a04f2b229480
+		summarizeBy: none
+		sourceColumn: SYS_DOMAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column SYS_ID
+		dataType: string
+		lineageTag: 6b0a5bd3-592d-46f6-8762-cd2a961533bf
+		summarizeBy: none
+		sourceColumn: SYS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SYS_UPDATED_ON
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4046c541-3a88-4594-ada1-0884365dea37
+		summarizeBy: none
+		sourceColumn: SYS_UPDATED_ON
+
+		variation Variation
+			isDefault
+			relationship: d2c6fd28-16d7-4111-b20a-0f596aaa971a
+			defaultHierarchy: LocalDateTable_2d2468b8-4fe2-4153-8fde-5b2b2d58835f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIME_WORKED
+		dataType: string
+		lineageTag: ec19e26e-df53-4757-94cc-46fcbbd13b7b
+		summarizeBy: none
+		sourceColumn: TIME_WORKED
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_TASK_FOR
+		dataType: string
+		lineageTag: 82a3bb53-0ecb-43aa-982e-ea1dfc235d38
+		summarizeBy: none
+		sourceColumn: U_TASK_FOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST
+		dataType: string
+		lineageTag: 24a02732-9d1e-4e6d-9859-fe3d1e4c6e53
+		summarizeBy: none
+		sourceColumn: WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHAT_TYPE_OF_CHANGE_ARE_YOU_REQUESTING_APPROVAL_FOR
+		dataType: string
+		lineageTag: 71c34aef-445c-4349-9869-525a63cd2473
+		summarizeBy: none
+		sourceColumn: WHAT_TYPE_OF_CHANGE_ARE_YOU_REQUESTING_APPROVAL_FOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHAT_TYPE_OF_INTEGRATION_IS_INVOLVED_IN_THIS_REQUEST
+		dataType: string
+		lineageTag: 39fe0a98-2c71-43b2-b074-cbf8dc54827f
+		summarizeBy: none
+		sourceColumn: WHAT_TYPE_OF_INTEGRATION_IS_INVOLVED_IN_THIS_REQUEST
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPENED
+		dataType: string
+		lineageTag: c97992cf-8674-48cb-a5b2-2301174523cc
+		summarizeBy: none
+		sourceColumn: OPENED
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPENED_AT
+		dataType: string
+		lineageTag: e34f4903-9711-4eef-8eea-29dcbba668da
+		summarizeBy: none
+		sourceColumn: OPENED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column APP_EXPECTED_BY
+		dataType: string
+		lineageTag: c3a9ac85-e1f1-4e24-bc24-2a167f3346cc
+		summarizeBy: none
+		sourceColumn: APP_EXPECTED_BY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Close' = ```
+			
+			IF(
+			    DG_Table[State] = "Cancelled",
+			    BLANK(),
+			    DATEDIFF(
+			        DG_Table[Opened_At],
+			        DG_Table[Closed_At],
+			        DAY
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: becc3497-eb33-485d-a799-fe982846879b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Type Sort' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    DG_Table[WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST] = "ServiceNow Public", 1,
+			    DG_Table[WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST] = "ServiceNow Confidential", 2,
+			    DG_Table[WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST] = "ServiceNow Restricted", 3,
+			    DG_Table[WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST] = "Customer Restricted", 4,
+			    5
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6635dc04-0ffb-4e97-a1f3-6cb2cd8fe180
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Type (Display)' = ```
+			
+			DG_Table[WHAT_KIND_OF_DATA_INCLUDED_IN_REQUEST]
+			
+			```
+		lineageTag: f43a1f2c-2929-4148-a57a-71218b680788
+		summarizeBy: none
+		sortByColumn: 'Data Type Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Opened (Active)' = ```
+			
+			VAR opened = DG_Table[OPENED_AT]
+			VAR isOpen = ISBLANK(DG_Table[CLOSED_AT])
+			VAR days = DATEDIFF(opened, NOW(), DAY)   -- integer days
+			VAR result = 
+			    IF(
+			        isOpen && NOT ISBLANK(opened),
+			        MAX(0, days),
+			        BLANK()
+			    ) + 0
+			
+			RETURN
+			result
+			
+			```
+		formatString: 0
+		lineageTag: 25a0de49-1e7a-498a-bc7f-ba85c71b25b4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Yes?' = ```
+			
+			VAR v = LOWER(TRIM(DG_Table[DOES_THIS_REQUEST_INVOLVE_AI_FUNCTIONALITY]))
+			RETURN
+			IF(v IN {"yes","true","1","y"}, TRUE(), FALSE())
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f7e4a969-49c8-4ff2-a49d-6df56ec72ef9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Individuals Yes?' = ```
+			
+			VAR v = LOWER(TRIM(DG_Table[DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS]))
+			RETURN IF( v IN {"yes","true","1","y"}, TRUE(), FALSE() )
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 30da67a6-d101-4cf1-82ae-5b24a4a5cac8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sensitive AI?' = ```
+			
+			IF( DG_Table[AI Yes?] && DG_Table[Individuals Yes?], TRUE(), FALSE() )
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05860ce9-9955-45d3-9ae7-12e52d89f52b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opened Month' = ```
+			
+			DATE( YEAR(DG_Table[OPENED_AT]), MONTH(DG_Table[OPENED_AT]), 1 )
+			
+			```
+		formatString: General Date
+		lineageTag: dba3f611-0ed2-45fd-83c3-bf0050e5a03e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 19b7fc3d-5c98-4f54-b207-18da8b873ac5
+			defaultHierarchy: LocalDateTable_6f2396c7-a4bc-4d28-a2a6-dcfc80caa402.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Domain (Display)' = ```
+			
+			VAR d =
+			    TRIM(SUBSTITUTE('DG_Table'[primary_domain], UNICHAR(160), " "))  -- clean NBSPs
+			VAR u = UPPER(d)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    u = "GLOBAL CLOUD SERVICES (GCS) OPERATIONS",   "GCS Operations",
+			    u = "GLOBAL CLOUD SERVICES (GCS) ENGINEERING",  "GCS Engineering",
+			    u = "GLOBAL CLOUD SERVICES (GCS) ANALYTICS",    "GCS Analytics",
+			    u = "DT INTERNAL PRODUCT/SYSTEMS AND SERVICES", "DT Internal",
+			    u = "DT ENTERPRISE ARCHITECTURE",               "DT Ent Arch",
+			    u = "PRODUCT - AI CUSTOMER FACING",             "Product (AI Cust)",
+			    u = "ENTERPRISE SECURITY",                      "Security",     -- NEW
+			    d  -- fallback to original
+			)
+			
+			
+			
+			
+			```
+		lineageTag: 04a9a42f-ea0b-477c-a77b-837c3b1448a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Domain (Display) v2' = ```
+			
+			VAR d =
+			    TRIM ( SUBSTITUTE ( 'DG_Table'[primary_domain], UNICHAR (160), " " ) )  -- clean NBSPs
+			VAR u = UPPER ( d )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    CONTAINSSTRING ( u, "ENTERPRISE SECURITY" ),         "Security",
+			    u = "GLOBAL CLOUD SERVICES (GCS) OPERATIONS",         "GCS Ops",
+			    u = "GLOBAL CLOUD SERVICES (GCS) ENGINEERING",        "GCS Eng",
+			    u = "GLOBAL CLOUD SERVICES (GCS) ANALYTICS",          "GCS Analytics",
+			    u = "DT INTERNAL PRODUCT/SYSTEMS AND SERVICES",       "DT Internal",
+			    u = "DT ENTERPRISE ARCHITECTURE",                     "DT Ent Arch",
+			    u = "PRODUCT - AI CUSTOMER FACING",                   "Product (AI Cust)",
+			    u = "FINANCE VENDOR MANAGEMENT/PROCUREMENT",          "Finance Vendor Mngmnt",
+			    u = "PARTNER MANAGEMENT",                             "Partner Mngmnt",
+			    d
+			)
+			
+			```
+		lineageTag: f2a33486-4b59-43f3-8fdc-1405ac295518
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Security DG' = ```
+			
+			VAR v =
+			    TRIM(SUBSTITUTE('DG_Table'[Primary Domain (Display) v2], UNICHAR(160), " "))
+			RETURN IF(v = "Security", "Yes", "No")
+			
+			
+			```
+		lineageTag: 8e2dd72b-f6f4-4cb0-8004-cb94b66123cf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Bucket (Active)' = ```
+			
+			VAR d = 'DG_Table'[Days Since Opened (Active)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(d), BLANK(),
+			    d <= 7,  "0–7 days",
+			    d <= 14, "8–14 days",
+			    d <= 30, "15–30 days",
+			    d <= 60, "31–60 days",
+			             "60+ days"
+			)
+			
+			```
+		lineageTag: dee443a6-98a6-430d-b1ce-fc94ae0a816f
+		summarizeBy: none
+		sortByColumn: 'Aging Bucket (Active) Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Bucket (Active) Sort' = ```
+			
+			VAR d = 'DG_Table'[Days Since Opened (Active)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(d), BLANK(),
+			    d <= 7,   1,
+			    d <= 14,  2,
+			    d <= 30,  3,
+			    d <= 60,  4,
+			              5
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1afc6977-286b-4180-b86f-cbe995b68956
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Request URL (Column)' = ```
+			
+			"https://surf.servicenow.com/now/nav/ui/classic/params/target/x_snc_edg_data_governance_review_requests.do%3Fsys_id%3D"
+			& 'DG_Table'[sys_id]
+			
+			```
+		lineageTag: 835314be-39c6-458d-b632-a3c670458cf2
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sys_created_date_text = ```
+			
+			FORMAT( 'DG_Table'[SYS_CREATED_ON], "MM/dd/yy" )
+			
+			
+			
+			
+			```
+		lineageTag: f14f4408-c542-44e5-a5e1-5d3a8c6c71b6
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column closed_at_date_text = ```
+			
+			VAR t = TRIM('DG_Table'[CLOSED_AT])              -- e.g., "2025-09-19 16:40:23"
+			RETURN
+			IF(
+			    ISBLANK(t) || t = "",
+			    BLANK(),
+			    FORMAT( DATEVALUE( LEFT(t, 10) ), "MM/dd/yy" )
+			)
+			
+			
+			```
+		lineageTag: af669c33-16e6-43d4-a6de-60f44888b81f
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'U_TASK_FOR.EMPLOYEE_NUMBER'
+		dataType: string
+		lineageTag: 6366e8bd-8df2-4cf2-98ab-8a85052ffd50
+		summarizeBy: none
+		sourceColumn: U_TASK_FOR.EMPLOYEE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OPENED_BY.DEPARTMENT.COST_CENTER'
+		dataType: string
+		lineageTag: 0a9553d4-e8ae-4365-ba01-045345d6c78e
+		summarizeBy: none
+		sourceColumn: OPENED_BY.DEPARTMENT.COST_CENTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATED_Security_DG =
+			
+			VAR IsSecurity =
+			    DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			        || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			        || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			RETURN
+			IF(IsSecurity, "Yes", "No")
+		lineageTag: 48d51146-0c07-4359-8198-3801a80fbd20
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c64d6f37-20cc-4020-987f-8ab760387b7a
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DG_Table = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Snowflake.Databases("servicenow-sndprodconnection.snowflakecomputing.com","SSO_DATA_WH",[Implementation="2.0"]){[Name="SSO_DATA_PLATFORM"]}[Data], "SELECT *#(lf)FROM SSO_DATA_PLATFORM.SSO_DATA_PROD_SBO.SURF_X_SNC_EDG_DATA_GOVERNANCE_REVIEW_REQUESTS_VIEW", null, [EnableFolding=true]),
+				    #"Duplicated Column" = Table.DuplicateColumn(Source, "SYS_CREATED_ON", "SYS_CREATED_ON - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"SYS_CREATED_ON - Copy", "Created On"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

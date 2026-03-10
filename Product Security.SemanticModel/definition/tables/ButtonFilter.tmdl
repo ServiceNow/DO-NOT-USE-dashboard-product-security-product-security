@@ -1,0 +1,47 @@
+table ButtonFilter
+	lineageTag: d96efbd9-1081-47f3-8b3e-f0b701398f7a
+
+	column FilterKey
+		lineageTag: 53d27fd7-8b5e-4f0d-821c-e40c943b9a3b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FilterKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		lineageTag: bf89b09a-faa0-418c-a957-8c8f6c9ba3c4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Description]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ButtonFilter = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "FilterKey", STRING,
+				    "Description", STRING,
+				    {
+				        { "None", "" },
+				
+				        { "Security_Past31",
+				          "Sys_created_on is in the last 31 days > Active = True" },
+				
+				        { "Security_Active",
+				          "Active = True > Security_DG = Yes" },
+				
+				        { "Security_Over14",
+				          "Active = True > Days Since Open > 14" },
+				
+				        { "Security_Total",
+				          "Security Total Count" }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 70e11ae4efad452d8cf65b50147b8d33
+

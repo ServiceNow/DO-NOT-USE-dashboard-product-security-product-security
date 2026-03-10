@@ -1,0 +1,177 @@
+table Query1
+	lineageTag: 079bb786-0199-4008-b1b1-12a6695934f1
+
+	column EmployeeNumber
+		dataType: string
+		lineageTag: cbd0e259-6fe7-4577-88be-46adb3b0da9d
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 1086695d-d26f-46c3-88a7-785b899da60b
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeType
+		dataType: string
+		lineageTag: d1e34f54-eb83-4586-b8af-0ee0e590c4fe
+		summarizeBy: none
+		sourceColumn: EmployeeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CWEmployeeType
+		dataType: string
+		lineageTag: 7e15a766-e7ac-489f-8e6e-9ef6a8066b01
+		summarizeBy: none
+		sourceColumn: CWEmployeeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 15b7bb9f-a37f-4603-86c9-e16b7dadd93d
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 9dc000d9-2622-479e-b73c-cad3d9417a96
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 7a8489ae-c66c-47c6-b035-b4db1f59a4d2
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentNumber
+		dataType: string
+		lineageTag: eee13c08-9c52-4ec4-b495-82efe44fb12d
+		summarizeBy: none
+		sourceColumn: DepartmentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ICManager
+		dataType: string
+		lineageTag: fb5cc4de-529e-44da-8aaf-09728cdd92d3
+		summarizeBy: none
+		sourceColumn: ICManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 1aa5c223-541f-4bc3-97c7-9893e5b2756b
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerName
+		dataType: string
+		lineageTag: d739beba-4e37-4627-909f-d73b272f2018
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 59c488c1-c5bb-4ce0-ad32-fe80a8bce564
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobCode
+		dataType: string
+		lineageTag: 27fe9e7e-c538-404b-b8a3-05d19332a029
+		summarizeBy: none
+		sourceColumn: JobCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: string
+		lineageTag: a311cbdd-ff8a-46d9-b712-60f39e78ce02
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExtractDate
+		dataType: string
+		lineageTag: 54e01866-7ab7-4b00-a35e-631d9348a30c
+		summarizeBy: none
+		sourceColumn: ExtractDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExtractQuarter
+		dataType: string
+		lineageTag: cc509a6b-d93d-4ecb-ac80-aed6137d151c
+		summarizeBy: none
+		sourceColumn: ExtractQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANKINDEPT
+		dataType: double
+		lineageTag: cd79c02a-4529-4bc6-8d06-7fce608cf157
+		summarizeBy: sum
+		sourceColumn: RANKINDEPT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DupCheck = ```
+			
+			
+			VAR NameCount =
+			
+			    CALCULATE(
+			
+			        COUNTROWS(Query1),
+			
+			        FILTER(Query1, Query1[EmployeeName] = EARLIER(Query1[EmployeeName]))
+			
+			    )
+			
+			RETURN
+			
+			IF(NameCount > 1, "Duplicate", "Unique")
+			 
+			```
+		lineageTag: 84be2b13-9392-493f-b692-0462d495bd2e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query1 = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Snowflake.Databases("servicenow-edp.snowflakecomputing.com","PRD_PEOPLE_ANALYTICS_SHARE_WH",[Implementation="2.0"]){[Name="PEOPLE_NSN_SHARE"]}[Data], "WITH DepartmentFiltered AS (#(lf)    SELECT *#(lf)    FROM PEOPLE_NSN_SHARE.NSN_WORKDAY.V_NSN_ST_ACTIVE_EES_CWS#(lf)    WHERE ""DepartmentNumber"" IN ('1100', '3700')#(lf)      AND TRY_TO_DATE(""ExtractDate"", 'YYYY-MM-DD') IS NOT NULL#(lf)),#(lf)RankedData AS (#(lf)    SELECT#(lf)        ""EmployeeNumber"",#(lf)        ""EmployeeName"",#(lf)        ""EmployeeType"",#(lf)        ""CWEmployeeType"",#(lf)        ""Region"",#(lf)        ""Location"",#(lf)        ""Country"",#(lf)        ""DepartmentNumber"",#(lf)        ""JobCode"",#(lf)        ""JobLevel"",#(lf)        ""ICManager"",#(lf)        ""Title"",#(lf)        ""ManagerName"",#(lf)        ""Email"",#(lf)        ""ExtractDate"",#(lf)        CONCAT(#(lf)            EXTRACT(YEAR FROM TRY_TO_DATE(""ExtractDate"", 'YYYY-MM-DD')) % 100,#(lf)            '-Q',#(lf)            EXTRACT(QUARTER FROM TRY_TO_DATE(""ExtractDate"", 'YYYY-MM-DD'))#(lf)        ) AS ""ExtractQuarter"",#(lf)        DENSE_RANK() OVER (#(lf)            PARTITION BY ""EmployeeNumber""#(lf)            ORDER BY TRY_TO_DATE(""ExtractDate"", 'YYYY-MM-DD') DESC#(lf)        ) AS RankInDept#(lf)    FROM DepartmentFiltered#(lf))#(lf)SELECT *#(lf)FROM RankedData#(lf)WHERE RankInDept = 1#(lf)ORDER BY TRY_TO_DATE(""ExtractDate"", 'YYYY-MM-DD') DESC", null, [EnableFolding=true]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([CWEmployeeType] <> "Temporary Worker"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

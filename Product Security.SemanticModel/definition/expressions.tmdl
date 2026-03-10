@@ -1,0 +1,11 @@
+expression 'DirectQuery to AS - Security Data Governance KPIs' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/Security%20Business%20Operations%20%26%20Strategy", "Security Data Governance KPIs"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 534bcce0-e887-4a48-8628-67a7d25f8387
+
+	annotation PBI_IncludeFutureArtifacts = True
+

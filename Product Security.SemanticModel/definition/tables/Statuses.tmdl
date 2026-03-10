@@ -1,0 +1,51 @@
+table Statuses
+	lineageTag: b908de1b-2e9a-495c-a83d-354563ef6ea7
+	sourceLineageTag: 4a0bd853-8840-407e-a755-d5b676343f0b
+
+	column Id
+		dataType: string
+		isNullable: false
+		lineageTag: f60e37be-59d4-4c8f-bc60-4d432a20384d
+		sourceLineageTag: 23fc0fbe-4d46-4125-831b-880e4fa6ed47
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Display Name'
+		dataType: string
+		lineageTag: 3d86254d-ba86-47aa-a954-f159f1695515
+		sourceLineageTag: 8e6d5fd1-99a3-46ba-a2fc-f55740b11bb7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Display Name
+
+		annotation SummarizationSetBy = User
+
+	column Color
+		dataType: string
+		lineageTag: 70114b39-a6fc-4290-adbd-f297da0d322c
+		sourceLineageTag: 21685e3b-ff0a-4825-9625-32081e77e991
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = User
+
+	column Historical
+		dataType: string
+		lineageTag: 14b60de7-6995-454c-8436-8e35437b14fb
+		sourceLineageTag: 092f4eca-c260-4f0d-b93c-64480a380278
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Historical
+
+		annotation SummarizationSetBy = User
+
+	partition Statuses = entity
+		mode: directQuery
+		source
+			entityName: Statuses
+			expressionSource: 'DirectQuery to AS - Security Data Governance KPIs'
+

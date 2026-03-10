@@ -1,0 +1,37 @@
+table LastRefresh
+	lineageTag: beb1874b-f8cb-4789-accf-602e7d5fbfea
+
+	measure 'Last Refresh' =
+			
+			
+			"Last Refresh (PST): " & MAX(LastRefresh[Column1])
+		lineageTag: 87d97f0b-4196-4301-9eb0-5556c30745b2
+
+	column Column1
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8e7aab94-93b2-4505-aefa-964ff17fe3c1
+		summarizeBy: none
+		sourceColumn: Column1
+
+		variation Variation
+			isDefault
+			relationship: 5f439928-687e-4bf5-b0d7-1baec397e9d2
+			defaultHierarchy: LocalDateTable_3b1441f9-a003-4335-92fc-8e3831b43bf8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LastRefresh = m
+		mode: import
+		source =
+				let
+				    Source = DateTimeZone.UtcNow()-#duration(0,8,0,0),
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Column1", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

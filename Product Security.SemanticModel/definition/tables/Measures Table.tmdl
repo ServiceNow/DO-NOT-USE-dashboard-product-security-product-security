@@ -1,0 +1,909 @@
+table 'Measures Table'
+	lineageTag: f30607eb-33a5-48e8-a81d-fafe5ed5f18a
+
+	measure Security_Count = ```
+			
+			
+			VAR totalCount = 
+			
+			    CALCULATE(
+			        COUNT(DG_Table[SYS_ID]),
+			        DG_Table[UPDATED_Security_DG] = "Yes",
+			        NOT (DG_Table[State] IN {"Closed", "Cancelled"}),
+			        DG_Table[ACTIVE] = "True"
+			    ) + 0 
+			
+			RETURN
+			IF(totalCount = 0, "N/A", totalCount)
+			```
+		formatString: 0
+		lineageTag: f12c9958-26bf-4df8-817e-23aba1ca06b0
+
+	measure Security_Last30d_Count = ```
+			
+			
+			VAR totalCount = 
+			
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[SYS_ID]),
+			        DG_Table[UPDATED_Security_DG] = "Yes",
+			        // DG_Table[ACTIVE] = "true",
+			        DG_Table[sys_created_on] >= TODAY() - 30
+			    ) + 0 
+			
+			RETURN 
+			IF(totalCount = 0, "N/A", totalCount)
+			```
+		formatString: General Date
+		lineageTag: 2f9d27b1-c589-466a-b646-545ad36a8e69
+
+	measure Security_Over14d_Active_Count = ```
+			
+			
+			VAR totalCount = 
+			
+			    CALCULATE(
+			        COUNT(DG_Table[SYS_ID]),
+			        DG_Table[UPDATED_Security_DG] = "Yes",
+			        DG_Table[ACTIVE] = "True",
+			        NOT (DG_Table[State] IN {"Closed", "Cancelled"}),
+			        DG_Table[Days Since Opened (Active)] > 14
+			    ) + 0 
+			
+			RETURN
+			IF(totalCount = 0, "N/A", totalCount)
+			
+			```
+		formatString: 0
+		lineageTag: 0118934d-43a9-4324-b22d-80f6ee3b5326
+
+	measure Enterprise_Security_Total_Count = ```
+			
+			
+			VAR totalCount = 
+			
+			    CALCULATE(
+			        COUNT(DG_Table[SYS_ID]),
+			        DG_Table[UPDATED_Security_DG] = "Yes",
+			        NOT(ISBLANK(DG_Table[Primary Domain (Display) V2]))
+			    ) + 0 
+			
+			RETURN
+			IF(totalCount = 0, "N/A", totalCount)
+			```
+		formatString: 0
+		lineageTag: 4db5cc4d-fe03-49c2-8c3e-d21231333de8
+
+	measure Enterprise_Security_Avg_DaysToClose =
+			
+			VAR AvgDays =
+			    CALCULATE(
+			        AVERAGE(DG_Table[Days to Close]),
+			        FILTER(
+			            DG_Table,
+			            DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			        )
+			    )
+			RETURN
+			IF(ISBLANK(AvgDays), BLANK(), AvgDays) + 0
+		lineageTag: d941efec-c061-4301-8b09-45e6160575db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Security_Avg_Days_Since_Opened = ```
+			
+			IF(
+			    CALCULATE(
+			        AVERAGE(DG_Table[Days Since Opened (Active)]),
+			        FILTER(
+			            DG_Table,
+			            DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			        )
+			    ) = 0
+			        || ISBLANK(
+			            CALCULATE(
+			                AVERAGE(DG_Table[Days Since Opened (Active)]),
+			                FILTER(
+			                    DG_Table,
+			                    DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                        || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                        || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			                )
+			            )
+			        ),
+			    "N/A",
+			    ROUND(
+			        CALCULATE(
+			            AVERAGE(DG_Table[Days Since Opened (Active)]),
+			            FILTER(
+			                DG_Table,
+			                DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                    || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                    || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			            )
+			        ),
+			        1
+			    )
+			)
+			
+			```
+		lineageTag: bc51040e-ad19-4a48-849c-1bf8b14d0916
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_Days_To_Close_By_Domain = ```
+			
+			AVERAGEX(
+			    VALUES(DG_Table[PRIMARY_DOMAIN]),
+			    CALCULATE(AVERAGE(DG_Table[Days to Close]))
+			)
+			
+			```
+		lineageTag: 2b767445-2b73-4f6c-bed8-552ae3a121e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Security_Percentile_Rank = ```
+			
+			VAR DomainAverages =
+			    ADDCOLUMNS(
+			        VALUES(DG_Table[PRIMARY_DOMAIN]),
+			        "AvgClose", CALCULATE(AVERAGE(DG_Table[Days to Close]))
+			    )
+			VAR SecurityAvg =
+			    CALCULATE(
+			        AVERAGE(DG_Table[Days to Close]),
+			        FILTER(
+			            DG_Table,
+			            DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			        )
+			    )
+			VAR RankSecurity =
+			    RANKX(DomainAverages, [AvgClose], SecurityAvg, ASC)
+			VAR TotalDomains =
+			    COUNTROWS(DomainAverages)
+			VAR Percentile =
+			    DIVIDE(RankSecurity, TotalDomains)
+			RETURN
+			ROUND(Percentile * 100, 1)
+			
+			
+			```
+		lineageTag: 94c488de-d982-4afc-bfd2-5c0197e47d78
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Security_Top25_Flag = ```
+			
+			IF([Security_Percentile_Rank] <= 0.25, "Top 25%", "Below Top 25%")
+			
+			```
+		lineageTag: 833094b7-b40c-459b-bc83-33f83f36009a
+
+	measure Security_Decimal_Rank = ```
+			
+			VAR DomainAverages =
+			    ADDCOLUMNS(
+			        VALUES(DG_Table[PRIMARY_DOMAIN]),
+			        "AvgClose", CALCULATE(AVERAGE(DG_Table[Days to Close]))
+			    )
+			VAR SecurityAvg =
+			    CALCULATE(
+			        AVERAGE(DG_Table[Days to Close]),
+			        FILTER(
+			            DG_Table,
+			            DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			        )
+			    )
+			VAR RankSecurity =
+			    RANKX(DomainAverages, [AvgClose], SecurityAvg, ASC)
+			VAR TotalDomains =
+			    COUNTROWS(DomainAverages)
+			VAR Percentile =
+			    DIVIDE(RankSecurity, TotalDomains)
+			RETURN
+			ROUND(Percentile, 3)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5ef6fb73-de77-4220-aa0d-da848f1d38eb
+
+	measure Avg_Days_To_Close = ```
+			
+			VAR CurrentDomain = SELECTEDVALUE(DG_Table[PRIMARY_DOMAIN])
+			VAR AvgValue =
+			    IF(
+			        CurrentDomain = "Enterprise Security",
+			        CALCULATE(
+			            AVERAGE(DG_Table[Days to Close]),
+			            FILTER(
+			                DG_Table,
+			                (
+			                    DG_Table[PRIMARY_DOMAIN] = "Enterprise Security"
+			                    || DG_Table[Assigned_To] IN {"Timothy Cherpes", "Eva Geck"}
+			                    || FORMAT(DG_Table[Opened_By.Department.Cost_Center], "") IN {"1100", "3700"}
+			                )
+			                && DG_Table[State] IN {"Closed", "Inactive"}
+			            )
+			        ),
+			        CALCULATE(
+			            AVERAGE(DG_Table[Days to Close]),
+			            DG_Table[PRIMARY_DOMAIN] = CurrentDomain,
+			            DG_Table[State] IN {"Closed", "Cancelled"}
+			        )
+			    )
+			RETURN
+			IF(ISBLANK(AvgValue), BLANK(), AvgValue)
+			
+			
+			
+			```
+		lineageTag: 593546a0-4eb7-428b-ae35-9565aca58521
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Rank_By_Avg_Days_To_Close = ```
+			
+			RANKX(
+			    ALL(DG_Table[PRIMARY_DOMAIN]),
+			    [Avg_Days_To_Close],
+			    ,
+			    ASC,
+			    DENSE
+			)
+			
+			```
+		formatString: 0
+		lineageTag: dd837258-ec89-4af2-bd21-0f36c60a85a9
+
+	measure Percentile_By_Avg_Days_To_Close = ```
+			
+			
+			VAR DomainStats =
+			    ADDCOLUMNS(
+			        VALUES(DG_Table[PRIMARY_DOMAIN]),
+			        "AvgClose", [Avg_Days_To_Close]
+			    )
+			VAR ValidDomains =
+			    FILTER(DomainStats, NOT(ISBLANK([AvgClose])))
+			VAR RankedDomains =
+			    ADDCOLUMNS(
+			        ValidDomains,
+			        "Rank", RANKX(ValidDomains, [AvgClose], , ASC, DENSE)
+			    )
+			VAR TotalDomains = COUNTROWS(ValidDomains)
+			VAR CurrentDomain = SELECTEDVALUE(DG_Table[PRIMARY_DOMAIN])
+			VAR CurrentRank =
+			    MAXX(
+			        FILTER(RankedDomains, [PRIMARY_DOMAIN] = CurrentDomain),
+			        [Rank]
+			    )
+			VAR Percentile = DIVIDE(CurrentRank, TotalDomains)
+			RETURN
+			ROUND(Percentile, 3)
+			
+			
+			
+			
+			
+			
+			```
+		lineageTag: 30b4dec2-2b9f-49b8-8489-ff339d28bf57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Percentile Stuff' = ```
+			
+			
+			VAR all_primarydomain = 
+			CALCULATE(
+			    DISTINCTCOUNT(DG_Table[PRIMARY_DOMAIN]),
+			    ALL(DG_Table)
+			)
+			
+			RETURN
+			DIVIDE([Rank_By_Avg_Days_To_Close], all_primarydomain, 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: db1e29a0-ea69-48fb-808b-5c8859e24b7e
+
+	measure Security_kpi = ```
+			
+			VAR DomainAverages =
+			    ADDCOLUMNS(
+			        VALUES(DG_Table[PRIMARY_DOMAIN]),
+			        "AvgClose", CALCULATE(AVERAGE(DG_Table[Days to Close]))
+			    )
+			VAR DomainRanks =
+			    ADDCOLUMNS(
+			        DomainAverages,
+			        "Rank_By_Avg_Days_To_Close",
+			        RANKX(DomainAverages, [AvgClose], , ASC)
+			    )
+			VAR TotalDomains =
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[PRIMARY_DOMAIN]),
+			        ALL(DG_Table)
+			    )
+			VAR EnterpriseSecurityPercentile =
+			    CALCULATE(
+			        DIVIDE([Rank_By_Avg_Days_To_Close], TotalDomains, 0),
+			        FILTER(DomainRanks, [PRIMARY_DOMAIN] = "Enterprise Security")
+			    )
+			RETURN
+			ROUND(EnterpriseSecurityPercentile, 3)
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e495033b-d738-4cba-b52d-64df36408b74
+
+	measure Domain_Cleaned_Avg_Days_To_Close = ```
+			
+			VAR CurrentDomain = SELECTEDVALUE(DG_Table[Primary Domain (Display) v2])
+			VAR AvgValue = 
+			    CALCULATE(
+			        AVERAGE(DG_Table[Days to Close]),
+			        DG_Table[Primary Domain (Display) v2] = CurrentDomain,
+			        DG_Table[State] IN {"Closed", "Cancelled"}
+			    )
+			RETURN
+			IF(ISBLANK(AvgValue), BLANK(), AvgValue)
+			
+			```
+		lineageTag: 15f0b27b-bd87-47a3-9947-7cf9ae890f1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Domain_Cleaned_Rank_By_Avg_Days_To_Close = ```
+			
+			VAR CurrentAvgDays = [Domain_Cleaned_Avg_Days_To_Close]
+			RETURN
+			IF(
+			    ISBLANK(CurrentAvgDays),
+			    BLANK(),
+			    RANKX(
+			        FILTER(
+			            ALL(DG_Table[Primary Domain (Display) v2]),
+			            NOT(ISBLANK(DG_Table[Primary Domain (Display) v2])) &&
+			            NOT(ISBLANK([Domain_Cleaned_Avg_Days_To_Close]))
+			        ),
+			        [Avg_Days_To_Close],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			)
+			
+			```
+		lineageTag: e7d19b6d-e688-49ec-b05f-3d5fb5ab658d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cleaned_Domain_Percentile_Stuff = ```
+			
+			VAR all_primarydomain =
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[Primary Domain (Display) v2]),
+			        ALL(DG_Table)
+			    )
+			RETURN
+			DIVIDE([Rank_By_Avg_Days_To_Close], all_primarydomain, 0)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 484b8091-ee46-4c4e-996d-8281d35d4649
+
+	measure Domain_Cleaned_Percentile_Stuff = ```
+			
+			
+			VAR all_primarydomain = 
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[Primary Domain (Display) v2]),
+			        ALLSELECTED(DG_Table[Primary Domain (Display) v2])
+			        // ALL(DG_Table)
+			    )
+			    
+			RETURN 
+			IF(
+			    ISBLANK([Domain_Cleaned_Rank_By_Avg_Days_To_Close]),
+			    BLANK(),
+			    1 - DIVIDE([Domain_Cleaned_Rank_By_Avg_Days_To_Close], all_primarydomain, 0)
+			)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: bb456df8-7924-4775-ac36-bca4461a4862
+
+	measure Debug_Total_PrimaryDomain = DISTINCTCOUNT(DG_Table[PRIMARY_DOMAIN])
+		formatString: 0
+		lineageTag: 80af03ac-d7ba-44e0-9f54-54826d3dbc3a
+
+	measure Total_DisplayDomain = DISTINCTCOUNT(DG_Table[Primary Domain (Display) v2])
+		formatString: 0
+		lineageTag: 01894973-ac8d-4d8b-82b8-a051c3d174ee
+
+	measure 'Filters Applied' = ```
+			
+			VAR OpenedBy = 
+			    IF (
+			        ISFILTERED(dg_table[U_task_for]),
+			        " > Opened by = " & TRIM(CONCATENATEX(VALUES(dg_table[U_task_for]), dg_table[U_task_for], ", ")),
+			        ""
+			    )
+			
+			VAR PrimaryDomain =
+			    IF (
+			        ISFILTERED(dg_table[Primary Domain (Display) v2]),
+			        " > Primary Domain = " & TRIM(CONCATENATEX(VALUES(dg_table[Primary Domain (Display) v2]), dg_table[Primary Domain (Display) v2], ", ")),
+			        ""
+			    )
+			
+			VAR AIRequest =
+			    IF (
+			        ISFILTERED(DG_Table[does_this_request_involve_ai_functionality]),
+			        " > AI Request? = " & TRIM(CONCATENATEX(VALUES(DG_Table[does_this_request_involve_ai_functionality]), DG_Table[does_this_request_involve_ai_functionality], ", ")),
+			        ""
+			    )
+			
+			VAR DataType =
+			    IF (
+			        ISFILTERED(dg_table[Data Type (Display)]),
+			        " > Data Type = " & TRIM(CONCATENATEX(VALUES(dg_table[Data Type (Display)]), dg_table[Data Type (Display)], ", ")),
+			        ""
+			    )
+			
+			VAR SecurityDG =
+			    IF (
+			        ISFILTERED(dg_table[UPDATED_security_dg]),
+			        " > Security DG? = " & TRIM(CONCATENATEX(VALUES(dg_table[UPDATED_security_dg]), dg_table[UPDATED_security_dg], ", ")),
+			        ""
+			    )
+			
+			VAR AIType =
+			    IF (
+			        ISFILTERED(dg_table[AI_OWNERSHIP_TYPE]),
+			        " > AI Type = " & TRIM(CONCATENATEX(VALUES(dg_table[AI_OWNERSHIP_TYPE]), dg_table[AI_OWNERSHIP_TYPE], ", ")),
+			        ""
+			    )
+			
+			VAR Approval =
+			    IF (
+			        ISFILTERED(dg_table[APPROVAL]),
+			        " > Approval = " & TRIM(CONCATENATEX(VALUES(dg_table[APPROVAL]), dg_table[APPROVAL], ", ")),
+			        ""
+			    )
+			
+			VAR PeopleData =
+			    IF (
+			        ISFILTERED(dg_table[DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS]),
+			        " > People Data? = " & TRIM(CONCATENATEX(VALUES(dg_table[DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS]), dg_table[DOES_THIS_REQUEST_CONTAIN_DATA_CONCERNING_INDIVIDUALS], ", ")),
+			        ""
+			    )
+			
+			VAR TransferData =
+			    IF (
+			        ISFILTERED(DG_Table[DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER]),
+			        " > Transfer Data? = " & TRIM(CONCATENATEX(VALUES(DG_Table[DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER]), DG_Table[DOES_THIS_REQUEST_INVOLVE_TRANSFERRING_DATA_FROM_ONE_SYSTEM_TO_ANOTHER], ", ")),
+			        ""
+			    )
+			
+			VAR ButtonFilterApplied =
+			    IF (
+			        SELECTEDVALUE(ButtonFilter[FilterKey]) <> "None",
+			        " > " & TRIM(SELECTEDVALUE(ButtonFilter[Description])),
+			        ""
+			    )
+			VAR MinDate =
+			    CALCULATE(MIN('Date'[Date]), ALLSELECTED('Date'))
+			
+			VAR MaxDate =
+			    CALCULATE(MAX('Date'[Date]), ALLSELECTED('Date'))
+			
+			VAR FullMin =
+			    CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			
+			VAR FullMax =
+			    CALCULATE(MAX('Date'[Date]), ALL('Date'))
+			
+			VAR RequestsCreated =
+			    IF(
+			        MinDate <> FullMin || MaxDate <> FullMax,
+			        " > Requests Created = " &
+			            FORMAT(MinDate, "MMM d, yyyy") &
+			            " to " &
+			            FORMAT(MaxDate, "MMM d, yyyy"),
+			        ""
+			    )
+			
+			/* ------------------------------------------------------------
+			   Combine everything: this part keeps your original structure
+			   ------------------------------------------------------------ */
+			RETURN
+			VAR RawText =
+			    "Filters Applied" &
+			    OpenedBy &
+			    PrimaryDomain &
+			    AIRequest &
+			    DataType &
+			    SecurityDG &
+			    AIType &
+			    Approval &
+			    PeopleData &
+			    TransferData &
+			    RequestsCreated &   
+			    ButtonFilterApplied
+			
+			/* ------------------------------------------------------------
+			   Remove any trailing "> " or ">"
+			   ------------------------------------------------------------ */
+			VAR Cleaned =
+			    // Case 1: ends with "> "
+			    IF(
+			        RIGHT(RawText, 2) = "> ",
+			        LEFT(RawText, LEN(RawText) - 2),
+			        
+			        // Case 2: ends with just ">"
+			        IF(
+			            RIGHT(RawText, 1) = ">",
+			            LEFT(RawText, LEN(RawText) - 1),
+			            RawText
+			        )
+			    )
+			
+			RETURN
+			TRIM(Cleaned)
+			
+			```
+		lineageTag: 47784f72-ebc1-4268-8766-e1aadc202172
+
+	measure 'Avg Days Open - Active' =
+			
+			
+			AVERAGE(DG_Table[Days Since Opened (Active)]) + 0
+		lineageTag: caa67361-8f7d-4a67-ab10-edb03144f64f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Percentile_KPI = ```
+			
+			VAR all_primarydomain_with_rank = 
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[Primary Domain (Display) v2]),
+			        FILTER(
+			            ALL(DG_Table[Primary Domain (Display) v2]),
+			            NOT ISBLANK([Domain_Cleaned_Rank_By_Avg_Days_To_Close])
+			        )
+			    )
+			
+			VAR current_rank = [Domain_Cleaned_Rank_By_Avg_Days_To_Close]
+			    
+			RETURN 
+			IF(
+			    ISBLANK(current_rank),
+			    0,
+			    1 - DIVIDE(current_rank, all_primarydomain_with_rank, 0)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 84091f52-7796-4ca5-8690-8ed303cd2da9
+
+	measure 'test percetnile' = ```
+			
+			
+			VAR all_primarydomain_with_rank = 
+			    CALCULATE(
+			        DISTINCTCOUNT(DG_Table[Primary Domain (Display) v2]),
+			        FILTER(
+			            ALL(DG_Table[Primary Domain (Display) v2]),
+			            NOT ISBLANK([Domain_Cleaned_Rank_By_Avg_Days_To_Close])
+			        )
+			    )
+			
+			VAR current_rank = [Domain_Cleaned_Rank_By_Avg_Days_To_Close]
+			    
+			RETURN 
+			-- Temporarily return the count to diagnose
+			all_primarydomain_with_rank
+			```
+		formatString: 0
+		lineageTag: 5b0d851f-e926-43d2-bd93-3e4bec7fd47d
+
+	measure Test_Filter = ```
+			
+			IF(
+			    ISFILTERED(dg_table[sys_created_on].[Date]),
+			    "Filtered",
+			    "Not filtered"
+			)
+			
+			```
+		lineageTag: 5ad4e706-d6d5-4675-8027-7995e67ad9c0
+
+	measure Test_Selected = ```
+			
+			IF(
+			    NOT ISEMPTY(VALUES(dg_table[sys_created_on].[Date])),
+			    "Has values",
+			    "Empty"
+			)
+			
+			```
+		lineageTag: 275c3529-5129-4372-abbb-ec8a03685561
+
+	measure 'Today Value' = ```
+			
+			VAR __today =
+			    MAXX( 'Values', DATEVALUE('Values'[Timestamp]) )
+			RETURN
+			    CALCULATE(
+			        MAX('Values'[Value]),
+			        DATEVALUE('Values'[Timestamp]) = __today
+			    )
+			
+			
+			
+			
+			```
+		lineageTag: 952aee4a-4a09-46b7-bf77-bb2bc9f89aef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Yesterday Value' = ```
+			
+			VAR __today =
+			    MAXX( 'Values', DATEVALUE('Values'[Timestamp]) )
+			VAR __yesterday = __today - 1
+			RETURN
+			    CALCULATE(
+			        MAX('Values'[Value]),
+			        DATEVALUE('Values'[Timestamp]) = __yesterday
+			    )
+			
+			
+			```
+		lineageTag: 211574c8-df6c-4915-a777-c744196f4a01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DoD Change (Signed)' = ```
+			
+			VAR TodayVal = [Today Value]
+			VAR YestVal = [Yesterday Value]
+			VAR Diff = TodayVal - YestVal
+			RETURN
+			IF(
+			    Diff > 0,
+			    "+" & FORMAT(Diff, "0"),
+			    FORMAT(Diff, "0")
+			)
+			
+			```
+		lineageTag: 432f1014-24ed-48ac-bf0c-dddb2eef5301
+
+	measure 'DoD Arrow' = ```
+			
+			VAR diff = [DoD Change (Signed)]
+			RETURN
+			    IF( diff > 0, "▲", IF(diff < 0, "▼", "→") )
+			
+			
+			```
+		lineageTag: a195dee0-33d2-4087-b19a-eb78f83591fa
+
+	measure 'DoD % Change (Signed)' = ```
+			
+			VAR TodayVal = [Today Value]
+			VAR YestVal  = [Yesterday Value]
+			
+			VAR PctChange =
+			    DIVIDE( TodayVal - YestVal, YestVal )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    PctChange > 0, "+" & FORMAT(PctChange, "0%"),
+			    PctChange < 0, FORMAT(PctChange, "0%"),
+			    "0%"
+			)
+			
+			```
+		lineageTag: f7571e96-d060-457b-b4b3-b008fcb149d7
+
+	measure 'DoD % Change (Numeric)' = ```
+			
+			VAR Raw =
+			    DIVIDE([Today Value] - [Yesterday Value], [Yesterday Value])
+			RETURN
+			IF(
+			    ABS(Raw) < 0.0001,
+			    0,
+			    Raw
+			)
+			
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 8b95963d-5cb1-4bf1-98ae-4fed1c2b1db3
+
+	measure 'DoD % Change (Numeric Clean)' = ```
+			
+			ROUND(
+			    DIVIDE([Today Value] - [Yesterday Value], [Yesterday Value]),
+			    4
+			)
+			
+			```
+		lineageTag: 266560fd-3229-4d90-9b40-2783bf514b93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DoD % Change (Signed Clean)' = ```
+			
+			VAR PctChange = [DoD % Change (Numeric Clean)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    PctChange > 0, "+" & FORMAT(PctChange, "0%"),
+			    PctChange < 0, FORMAT(PctChange, "0%"),
+			    "0%"
+			)
+			
+			```
+		lineageTag: 6ef8f65d-471e-4361-86cb-d5c231f764a3
+
+	measure 'MoM Current Month Value' = ```
+			
+			VAR CurrentMonth =
+			    CALCULATE (
+			        MAX ( DATE ( YEAR ( Values[created time] ), MONTH ( 'Values'[Created time] ), 1 ) )
+			    )
+			VAR LastDateInMonth =
+			    CALCULATE (
+			        MAX ( DATEVALUE ( 'Values'[Created time] ) ),
+			        DATE ( YEAR ( 'Values'[Created time] ), MONTH ( 'Values'[Created time] ), 1 ) = CurrentMonth
+			    )
+			RETURN
+			CALCULATE (
+			    MAX ( 'Values'[Target] ),
+			    DATEVALUE ( 'Values'[Created time] ) = LastDateInMonth
+			)
+			
+			```
+		lineageTag: da72fe4f-309c-4b87-a103-8ebf55662cea
+
+	measure 'Measures Table' = ```
+			{ "placeholder" }
+			
+			```
+		lineageTag: 2ae6d36d-9e55-4773-90f6-41d368d24d9e
+
+	measure 'Current Check-in Value' = ```
+			
+			VAR CurrentTS =
+			    CALCULATE ( MAX ( 'Values'[Timestamp] ) )
+			RETURN
+			CALCULATE (
+			    MAX ( 'Values'[Value] ),
+			    'Values'[Timestamp] = CurrentTS
+			)
+			
+			
+			```
+		lineageTag: f520960d-7163-4d87-ae28-8e9be612b8d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Check-in Value' = ```
+			
+			VAR CurrentTS =
+			    CALCULATE ( MAX ( 'Values'[Timestamp] ) )
+			VAR PreviousTS =
+			    CALCULATE (
+			        MAX ( 'Values'[Timestamp] ),
+			        'Values'[Timestamp] < CurrentTS
+			    )
+			RETURN
+			CALCULATE (
+			    MAX ( 'Values'[Value] ),
+			    'Values'[Timestamp] = PreviousTS
+			)
+			
+			```
+		lineageTag: 7ed9a585-e1b5-4f02-bbea-49a8e6d18706
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DoD % Change New (Numeric)' = ```
+			
+			DIVIDE(
+			    [Current Check-in Value] - [Previous Check-in Value],
+			    [Previous Check-in Value]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6e89419f-54e3-4669-bfbe-be6ea1bbbe5e
+
+	measure 'Current Month Value' =
+			
+			VAR __latestDate = MAXX('Values', DATEVALUE('Values'[Timestamp]))
+			RETURN
+			    CALCULATE(
+			        MAX('Values'[Value]),
+			        DATEVALUE('Values'[Timestamp]) = __latestDate
+			    )
+		lineageTag: 26704a7b-5c63-45fd-ac7b-20d4fe263437
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Month Value' =
+			
+			VAR __latestDate = MAXX('Values', DATEVALUE('Values'[Timestamp]))
+			VAR __sameDay1MonthAgo = EDATE(__latestDate, -1)
+			RETURN
+			    CALCULATE(
+			        MAX('Values'[Value]),
+			        DATEVALUE('Values'[Timestamp]) = __sameDay1MonthAgo
+			    )
+		lineageTag: 1d952fad-76d3-4410-a63d-d1e2cab40566
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM % Change (Signed)' =
+			
+			VAR CurrentVal = [Current Month Value]
+			VAR PriorVal = [Previous Month Value]
+			
+			VAR PctChange =
+			    DIVIDE( CurrentVal - PriorVal, PriorVal )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    PctChange > 0, "+" & FORMAT(PctChange, "0%"),
+			    PctChange < 0, FORMAT(PctChange, "0%"),
+			    "0%"
+			)
+		lineageTag: 45e7d534-5cab-4594-8445-6584561f9852
+
+	measure 'MoM % Change (Numeric Clean)' =
+			
+			VAR CurrentVal = [Current Month Value]
+			VAR PriorVal = [Previous Month Value]
+			
+			VAR PctChange =
+			    DIVIDE( CurrentVal - PriorVal, PriorVal )
+			
+			RETURN
+			    PctChange
+		lineageTag: 571a4834-6c0f-454a-8f74-000e84ce6dc3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		lineageTag: ba558961-79f9-4d3f-adca-5866024a485c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures Table' = calculated
+		mode: import
+		source = ```
+				{ "placeholder" }
+				
+				```
+
+	annotation PBI_Id = 17f901c57da24c3c9be898c63fe0e652
+
